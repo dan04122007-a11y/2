@@ -3,9 +3,11 @@ import { AppBar, Badge, Box, Button, Container, IconButton, Toolbar, Typography 
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import CottageIcon from "@mui/icons-material/Cottage";
 import AddIcon from "@mui/icons-material/Add";
+import AdminPanelSettingsIcon from "@mui/icons-material/AdminPanelSettings";
 import { useFavorites } from "../context/FavoritesContext";
 import ErrorBoundary from "./ErrorBoundary";
 import Footer from "./Footer";
+import { ADMIN_SESSION_KEY } from "../auth";
 
 const navLinks = [
   { to: "/", label: "Trang chủ", end: true },
@@ -15,6 +17,7 @@ const navLinks = [
 
 export default function Layout() {
   const { favorites } = useFavorites();
+  const isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === "authenticated";
 
   return (
     <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
@@ -62,6 +65,25 @@ export default function Layout() {
               <Badge badgeContent={favorites.length} color="secondary">
                 <FavoriteIcon />
               </Badge>
+            </IconButton>
+            <Button
+              component={NavLink}
+              to="/quanly"
+              variant="outlined"
+              color="primary"
+              startIcon={<AdminPanelSettingsIcon />}
+              sx={{ display: { xs: "none", md: "inline-flex" } }}
+            >
+              {isAdmin ? "Quản lý" : "Đăng nhập"}
+            </Button>
+            <IconButton
+              component={NavLink}
+              to="/quanly"
+              color="inherit"
+              aria-label={isAdmin ? "Trang quản lý" : "Đăng nhập quản lý"}
+              sx={{ display: { xs: "inline-flex", md: "none" } }}
+            >
+              <AdminPanelSettingsIcon />
             </IconButton>
             <Button component={NavLink} to="/dang-tin" variant="contained" color="secondary" startIcon={<AddIcon />} sx={{ display: { xs: "none", sm: "inline-flex" } }}>
               Đăng tin

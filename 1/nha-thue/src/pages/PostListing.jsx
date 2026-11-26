@@ -9,7 +9,7 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import { createListing } from "../data/listings";
 import { PROVINCES, TYPES } from "../constants";
 
-// Bài 12 – React Hook Form + Yup: khai báo luật kiểm tra dữ liệu
+
 const schema = yup.object({
   title: yup.string().trim().min(10, "Tiêu đề tối thiểu 10 ký tự").required("Nhập tiêu đề"),
   type: yup.string().oneOf(TYPES, "Chọn loại hình").required("Chọn loại hình"),

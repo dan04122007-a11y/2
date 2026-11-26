@@ -5,7 +5,7 @@ import useFetch from "../hooks/useFetch";
 import FilterBar from "../components/FilterBar";
 import ListingGrid from "../components/ListingGrid";
 
-// Bài 8–9: bộ lọc lưu trên URL (?district=...&type=...) nên có thể chia sẻ link
+
 export default function Listings() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [keyword, setKeyword] = useState(searchParams.get("q") ?? "");

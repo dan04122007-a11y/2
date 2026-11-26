@@ -13,8 +13,8 @@ import StatCard from "../components/StatCard";
 import { PROVINCES } from "../constants";
 import { ADMIN_SESSION_KEY } from "../auth";
 
-// Tham khảo: MUI X Data Grid (sắp xếp, lọc, phân trang, xuất CSV)
-// và bố cục "thẻ số liệu + biểu đồ + bảng" của các trang quản trị Telerik / Syncfusion.
+
+
 const avg = (list, key) => (list.length ? list.reduce((s, x) => s + x[key], 0) / list.length : 0);
 
 export default function Dashboard() {
@@ -89,15 +89,16 @@ export default function Dashboard() {
           <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Giá thuê trung bình theo tỉnh / thành</Typography>
           <Typography variant="body2" color="text.secondary">Đơn vị: triệu đồng mỗi tháng</Typography>
           {chart.labels.length > 0 && (
-            <Box sx={{ maxHeight: 480, overflowY: "auto", mt: 2 }}>
-              <BarChart
-                height={Math.max(300, chart.labels.length * 36)}
-                layout="horizontal"
-                xAxis={[{ label: "Giá trung bình (triệu đồng)" }]}
-                yAxis={[{ scaleType: "band", data: chart.labels, width: 190 }]}
-                series={[{ data: chart.values, label: "Giá trung bình", color: "#218f80" }]}
-                margin={{ left: 8, right: 24, top: 12, bottom: 40 }}
-              />
+            <Box sx={{ overflowX: "auto", mt: 2 }}>
+              <Box sx={{ width: Math.max(600, chart.labels.length * 110) }}>
+                <BarChart
+                  height={320}
+                  xAxis={[{ scaleType: "band", data: chart.labels, label: "Tỉnh / thành", tickLabelStyle: { fontSize: 10 } }]}
+                  yAxis={[{ label: "Giá trung bình (triệu đồng)", tickLabelStyle: { fontSize: 10 } }]}
+                  series={[{ data: chart.values, label: "Giá trung bình", color: "#218f80" }]}
+                  margin={{ left: 56, right: 16, top: 16, bottom: 56 }}
+                />
+              </Box>
             </Box>
           )}
         </CardContent>
