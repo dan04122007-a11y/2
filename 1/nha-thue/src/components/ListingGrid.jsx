@@ -20,7 +20,7 @@ export default function ListingGrid({ listings, loading, error, emptyText }) {
   if (error) {
     return (
       <Alert severity="error">
-        Không tải được dữ liệu. Hãy chạy API bằng lệnh <code>npm run api</code> rồi tải lại trang.
+        Không tải được dữ liệu. Vui lòng tải lại trang.
       </Alert>
     );
   }

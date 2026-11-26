@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
-import api from "../api/client";
+import { getListingById, getListings } from "../data/listings";
 
-// Bài 5–6 – Custom Hook: gói logic gọi API (loading / error / data)
+// Custom Hook: cung cấp dữ liệu tĩnh từ db.json với cùng giao diện fetch cũ
 export default function useFetch(url, params) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -10,22 +9,25 @@ export default function useFetch(url, params) {
   const paramsKey = JSON.stringify(params ?? {});
 
   useEffect(() => {
-    const controller = new AbortController();
     setLoading(true);
     setError(null);
-
-    api
-      .get(url, { params, signal: controller.signal })
-      .then((res) => setData(res.data))
-      .catch((err) => {
-        if (!axios.isCancel(err)) setError(err);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-
-    return () => controller.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const detailMatch = /^\/listings\/(.+)$/.exec(url);
+    if (detailMatch) {
+      const listing = getListingById(detailMatch[1]);
+      setData(listing);
+      setError(listing ? null : new Error("Không tìm thấy tin đăng"));
+    } else if (url === "/listings") {
+      let listings = getListings();
+      if (params?._sort === "createdAt" && params?._order === "desc") {
+        listings = [...listings].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      }
+      const limit = Number(params?._limit);
+      setData(limit > 0 ? listings.slice(0, limit) : listings);
+    } else {
+      setData(null);
+      setError(new Error("Không hỗ trợ endpoint dữ liệu này"));
+    }
+    setLoading(false);
   }, [url, paramsKey]);
 
   return { data, loading, error };

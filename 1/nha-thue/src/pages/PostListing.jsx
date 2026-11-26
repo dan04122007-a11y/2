@@ -6,7 +6,7 @@ import * as yup from "yup";
 import { Alert, Box, Button, Container, MenuItem, Stack, TextField, Typography } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
-import api from "../api/client";
+import { createListing } from "../data/listings";
 import { PROVINCES, TYPES } from "../constants";
 
 // Bài 12 – React Hook Form + Yup: khai báo luật kiểm tra dữ liệu
@@ -72,7 +72,6 @@ export default function PostListing() {
     reader.readAsDataURL(file);
   };
 
-  // Bài 13: gửi dữ liệu bằng axios.post
   const onSubmit = async (values) => {
     setServerError("");
     try {
@@ -82,10 +81,10 @@ export default function PostListing() {
         amenities: values.amenities.split(",").map((s) => s.trim()).filter(Boolean),
         createdAt: new Date().toISOString().slice(0, 10),
       };
-      const res = await api.post("/listings", payload);
-      navigate(`/phong/${res.data.id}`);
+      const listing = createListing(payload);
+      navigate(`/phong/${listing.id}`);
     } catch {
-      setServerError("Không đăng được tin. Kiểm tra API (npm run api) rồi thử lại.");
+      setServerError("Không đăng được tin. Vui lòng thử lại.");
     }
   };
 

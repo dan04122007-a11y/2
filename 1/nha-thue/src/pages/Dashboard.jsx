@@ -7,8 +7,8 @@ import { BarChart } from "@mui/x-charts/BarChart";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import DeleteIcon from "@mui/icons-material/Delete";
 import LogoutIcon from "@mui/icons-material/Logout";
-import api from "../api/client";
 import useFetch from "../hooks/useFetch";
+import { deleteListing } from "../data/listings";
 import StatCard from "../components/StatCard";
 import { PROVINCES } from "../constants";
 import { ADMIN_SESSION_KEY } from "../auth";
@@ -35,12 +35,11 @@ export default function Dashboard() {
     return { labels, values };
   }, [rows]);
   const confirmDelete = async () => {
-    try {
-      await api.delete(`/listings/${deleteId}`);
+    if (deleteListing(deleteId)) {
       setRows((prev) => prev.filter((r) => r.id !== deleteId));
       setActionError("");
-    } catch {
-      setActionError("Không xóa được tin. Kiểm tra API rồi thử lại.");
+    } else {
+      setActionError("Không xóa được tin.");
     }
     setDeleteId(null);
   };
@@ -75,7 +74,7 @@ export default function Dashboard() {
         <Button startIcon={<LogoutIcon />} onClick={logout}>Đăng xuất</Button>
       </Box>
 
-      {error && <Alert severity="error" sx={{ mb: 2 }}>Không tải được dữ liệu. Hãy chạy <code>npm run api</code>.</Alert>}
+      {error && <Alert severity="error" sx={{ mb: 2 }}>Không tải được dữ liệu. Vui lòng tải lại trang.</Alert>}
       {actionError && <Alert severity="error" sx={{ mb: 2 }}>{actionError}</Alert>}
 
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: 2, mb: 3 }}>
