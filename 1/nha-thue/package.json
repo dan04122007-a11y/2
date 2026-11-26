@@ -2,11 +2,11 @@
   "name": "nha-thue",
   "private": true,
   "version": "1.0.0",
-  "type": "module","scripts": {
+"type": "module",
+"scripts": {
   "dev": "vite",
   "build": "node ./node_modules/vite/bin/vite.js build",
-  "preview": "vite preview",
-  "api": "json-server --watch db.json --host 0.0.0.0 --port 3001"
+  "preview": "vite preview"
 },
   "dependencies": {
     "@emotion/react": "^11.13.0",
@@ -25,8 +25,6 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.0",
-    "concurrently": "^9.0.0",
-    "json-server": "^0.17.4",
     "vite": "^5.4.0"
   },
   "allowScripts": {
